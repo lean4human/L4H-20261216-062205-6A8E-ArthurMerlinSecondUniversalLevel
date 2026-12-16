@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the empty input the budget is positive. Padding can be ignored, preserving both the original accept count ratios and the new quantifier order.",
+      "clause": "protocol",
+      "conclusion": "The resulting language predicate has the second universal level form with deterministic polynomial verification after the two blocks.",
+      "definitions": "The public-coin predicate counts distinct coin strings with an accepting reply and bounds their fractions on positive and negative inputs.",
+      "dependencies": "The encoding relies on finite Boolean functions and Mathlib's deterministic polynomial-time Turing machine structure.",
+      "hypotheses": "The positive and negative counts are bounded by two thirds and one third respectively. The verifier runs in polynomial time on the serialized tuple.",
+      "nonvacuity": "The all-accept and all-reject examples are public-coin protocols and have direct universal-level predicates using a fixed Boolean output.",
+      "quantifiers": "The statement ranges over every public-coin language. For each input the universal string is fixed before its existential reply is chosen.",
+      "scope_and_credit": "The fixed discussion gives this classical containment. Section 8.3 of the cited original research paper also records it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the empty input the budget is positive. Padding can be ignored, preserving both the original accept count ratios and the new quantifier order.",
+      "clause": "subset",
+      "conclusion": "The resulting language predicate has the second universal level form with deterministic polynomial verification after the two blocks.",
+      "definitions": "The implication preserves the same language across the two representations. It imposes no time bound on the proof of containment itself.",
+      "dependencies": "The encoding relies on finite Boolean functions and Mathlib's deterministic polynomial-time Turing machine structure.",
+      "hypotheses": "The positive and negative counts are bounded by two thirds and one third respectively. The verifier runs in polynomial time on the serialized tuple.",
+      "nonvacuity": "The all-accept and all-reject examples are public-coin protocols and have direct universal-level predicates using a fixed Boolean output.",
+      "quantifiers": "The statement ranges over every public-coin language. For each input the universal string is fixed before its existential reply is chosen.",
+      "scope_and_credit": "The fixed discussion gives this classical containment. Section 8.3 of the cited original research paper also records it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the empty input the budget is positive. Padding can be ignored, preserving both the original accept count ratios and the new quantifier order.",
+      "clause": "universal",
+      "conclusion": "The resulting language predicate has the second universal level form with deterministic polynomial verification after the two blocks.",
+      "definitions": "The predicate uses a universal block followed by an existential block. Both strings range over a polynomially bounded domain determined by the input.",
+      "dependencies": "The encoding relies on finite Boolean functions and Mathlib's deterministic polynomial-time Turing machine structure.",
+      "hypotheses": "The positive and negative counts are bounded by two thirds and one third respectively. The verifier runs in polynomial time on the serialized tuple.",
+      "nonvacuity": "The all-accept and all-reject examples are public-coin protocols and have direct universal-level predicates using a fixed Boolean output.",
+      "quantifiers": "The statement ranges over every public-coin language. For each input the universal string is fixed before its existential reply is chosen.",
+      "scope_and_credit": "The fixed discussion gives this classical containment. Section 8.3 of the cited original research paper also records it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "06aa2d8460c5cd1275eabef2f5074a3d127d781711a74fdd4552dca3e1bab05a",
+  "repository": "lean4human/L4H-20261216-062205-6A8E-ArthurMerlinSecondUniversalLevel",
+  "reviewer_operation": "site-review-pH848GJe7ffAtXkD_tkH3L9SoclDqHTuOwohgbKAMd0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The Discussion records the universal containment. For the direct proof, in the positive case the average offset reaches the threshold. In the negative case independent shifts have expected product at most eight to the power of one more than the coin length, and summing over the offsets stays strictly below the acceptance threshold. The frozen statement binds all parameters using the explicit language, verifier and encoding definitions. This unconditional inclusion uses the opposite quantifier order and is an independent statement. The cited public argument supplies the counting and polynomial-length encoding.",
+  "source_digest": "c2f554316cf734fee107da854cef6d5addbaa14116d2d8f5d735839eab956380",
+  "target_id": "proposition"
+}

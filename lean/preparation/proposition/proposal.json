@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\mathcal{AM}",
+      "id": "protocol",
+      "lean_fragment": "publicCoin L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\subseteq",
+      "id": "subset",
+      "lean_fragment": "publicCoin L → universalLevel L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Pi_2",
+      "id": "universal",
+      "lean_fragment": "∀ a : MessageAM m, ∃ b : MessageAM m,",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-0d94fa909d1dc29f240ff326cc8920ee9dbd7a59",
+  "reading": {
+    "en": {
+      "contribution": "The universal simulation gives a benchmark for the question with reversed quantifiers.",
+      "credit": "The discussion of the Shaltiel and Umans question on Open Problem Garden records this classical inclusion as known.",
+      "motivation": "Averaging over offsets lets the existential witness depend on the entire list of shifts.",
+      "statement": "Every $L\\in\\mathrm{AM}$ belongs to $\\Pi_2^P$. There are a deterministic polynomial time predicate $V$ and a polynomial length $m$ such that $$x\\in L\\iff\\forall u\\in\\{0,1\\}^{m(|x|)}\\ \\exists v\\in\\{0,1\\}^{m(|x|)}\\ V(x,u,v)=1.$$",
+      "title": "Arthur Merlin languages in the second universal level"
+    },
+    "zh": {
+      "contribution": "先全称后存在的模拟为交换量词顺序后的主问提供了参照。",
+      "credit": "Open Problem Garden 在 Shaltiel 和 Umans 问题的讨论中列举了这一经典包含关系。",
+      "motivation": "对偏移量取平均，可以让存在量词下的见证依赖全称量词给出的整组平移。",
+      "statement": "每个 $L\\in\\mathrm{AM}$ 都属于 $\\Pi_2^P$。存在确定性多项式时间谓词 $V$ 和多项式长度 $m$，使得 $$x\\in L\\iff\\forall u\\in\\{0,1\\}^{m(|x|)}\\ \\exists v\\in\\{0,1\\}^{m(|x|)}\\ V(x,u,v)=1.$$",
+      "title": "阿瑟梅林语言包含于第二全称层"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-062205-6A8E-ArthurMerlinSecondUniversalLevel",
+  "review_scope": {
+    "boundary_cases": "Empty words and exact probability thresholds are included.",
+    "correspondence": {
+      "conclusion": "Every language accepted by the given protocol has a universal-first simulation.",
+      "correspondence": "The three input strings are separated by two distinct-from-bit delimiters. A fixed finite stack machine runs in polynomial time in the encoded input length and outputs one Boolean. A common bound of the form (n+2)^d absorbs both string lengths by padding and ignoring surplus bits. This preserves the probabilities and both quantifier orders. The two inequalities count good random strings, with each counted once regardless of how many witnesses work.",
+      "definitions": "The predicate universalLevel quantifies universally over the first message and existentially over the second. Both words have the same polynomial length after padding.",
+      "hypotheses": "No hardness assumption is imposed.",
+      "reviewer": "site-review-pH848GJe7ffAtXkD_tkH3L9SoclDqHTuOwohgbKAMd0",
+      "scope": "The existential witness may depend on the universally chosen word.",
+      "source_statement": "Every $L\\in\\mathrm{AM}$ belongs to $\\Pi_2^P$. There are a deterministic polynomial time predicate $V$ and a polynomial length $m$ such that $$x\\in L\\iff\\forall u\\in\\{0,1\\}^{m(|x|)}\\ \\exists v\\in\\{0,1\\}^{m(|x|)}\\ V(x,u,v)=1.$$"
+    },
+    "dependencies": "Finite Boolean words, uniform polynomial time via Mathlib stack machines and counting on finite function types.",
+    "domains": "All languages of the same public coin protocol class.",
+    "nonvacuity": "An always accepting verifier also satisfies the universal-first predicate.",
+    "preparer": "site-publication-0d94fa909d1dc29f240ff326cc8920ee9dbd7a59",
+    "reviewer": "site-review-pH848GJe7ffAtXkD_tkH3L9SoclDqHTuOwohgbKAMd0",
+    "source_sha256": "c2f554316cf734fee107da854cef6d5addbaa14116d2d8f5d735839eab956380",
+    "target_digest": "d47dfa36a183b2dcb753d2d2e56416dced4d7f6c198d65685cf7d3b3c0d8818f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ronen Shaltiel",
+      "Christopher Umans"
+    ],
+    "locator": "Open Problem Garden, node 454, Discussion, universal containment",
+    "path": "README.md",
+    "prior_credit": "The discussion of the Shaltiel and Umans question on Open Problem Garden records this classical inclusion as known.",
+    "revision": "0d94fa909d1dc29f240ff326cc8920ee9dbd7a59",
+    "sha256": "c2f554316cf734fee107da854cef6d5addbaa14116d2d8f5d735839eab956380"
+  },
+  "source_digest": "c2f554316cf734fee107da854cef6d5addbaa14116d2d8f5d735839eab956380",
+  "sources": {
+    "README.md": {
+      "sha256": "c2f554316cf734fee107da854cef6d5addbaa14116d2d8f5d735839eab956380"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Computability.TuringMachine.Computable\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Fintype.Card\n\nabbrev WordAM := List Bool\nabbrev LanguageAM := Set WordAM\nabbrev MessageAM (n : ℕ) := Fin n → Bool\nabbrev InputAM := WordAM × WordAM × WordAM\n\ndef serialAM : InputAM → List (Option Bool)\n  | (x, a, b) => (x.map some) ++ (none :: a.map some) ++ (none :: b.map some)\n\ndef polynomialTest (p : InputAM → Bool) : Prop :=\n  Nonempty (Turing.TM2ComputableInPolyTime serialAM (fun bit => [bit]) p)\n\ndef budgetAM (d : ℕ) (x : WordAM) := (x.length + 2) ^ d\n\nnoncomputable def acceptingCoins (p : InputAM → Bool) (x : WordAM) (m : ℕ) : ℕ := by\n  classical\n  let accepts := fun r : MessageAM m =>\n    ∃ a : MessageAM m, p (x, List.ofFn r, List.ofFn a) = true\n  exact (Finset.filter accepts Finset.univ).card\n\ndef publicCoin (L : LanguageAM) : Prop :=\n  ∃ p : InputAM → Bool, polynomialTest p ∧ ∃ d : ℕ, ∀ x : WordAM,\n    let m := budgetAM d x\n    let c := acceptingCoins p x m\n    (x ∈ L → 3 * c ≥ 2 * 2 ^ m) ∧ (x ∉ L → 3 * c ≤ 2 ^ m)\n\ndef universalLevel (L : LanguageAM) : Prop :=\n  ∃ p : InputAM → Bool, polynomialTest p ∧ ∃ d : ℕ, ∀ x : WordAM,\n    let m := budgetAM d x\n    x ∈ L ↔ ∀ a : MessageAM m, ∃ b : MessageAM m,\n      p (x, List.ofFn a, List.ofFn b) = true\n\ndef wishpool_target_prop : Prop :=\n  ∀ L : LanguageAM, publicCoin L → universalLevel L",
+    "state": "preparing",
+    "target_digest": "d47dfa36a183b2dcb753d2d2e56416dced4d7f6c198d65685cf7d3b3c0d8818f"
+  },
+  "target_id": "proposition"
+}
