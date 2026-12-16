@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-062205-6A8E-ArthurMerlinSecondUniversalLevel",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "d47dfa36a183b2dcb753d2d2e56416dced4d7f6c198d65685cf7d3b3c0d8818f",
+      "source": {
+        "revision": "0d94fa909d1dc29f240ff326cc8920ee9dbd7a59",
+        "path": "README.md",
+        "sha256": "c2f554316cf734fee107da854cef6d5addbaa14116d2d8f5d735839eab956380",
+        "authors": [
+          "Ronen Shaltiel",
+          "Christopher Umans"
+        ],
+        "locator": "Open Problem Garden, node 454, Discussion, universal containment",
+        "prior_credit": "The discussion of the Shaltiel and Umans question on Open Problem Garden records this classical inclusion as known."
+      },
+      "reading": {
+        "en": {
+          "statement": "Every $L\\in\\mathrm{AM}$ belongs to $\\Pi_2^P$. There are a deterministic polynomial time predicate $V$ and a polynomial length $m$ such that $$x\\in L\\iff\\forall u\\in\\{0,1\\}^{m(|x|)}\\ \\exists v\\in\\{0,1\\}^{m(|x|)}\\ V(x,u,v)=1.$$",
+          "title": "Arthur Merlin languages in the second universal level",
+          "value": "The universal simulation gives a benchmark for the question with reversed quantifiers."
+        },
+        "zh": {
+          "statement": "每个 $L\\in\\mathrm{AM}$ 都属于 $\\Pi_2^P$。存在确定性多项式时间谓词 $V$ 和多项式长度 $m$，使得 $$x\\in L\\iff\\forall u\\in\\{0,1\\}^{m(|x|)}\\ \\exists v\\in\\{0,1\\}^{m(|x|)}\\ V(x,u,v)=1.$$",
+          "title": "阿瑟梅林语言包含于第二全称层",
+          "value": "先全称后存在的模拟为交换量词顺序后的主问提供了参照。"
+        }
+      }
+    }
+  }
 }
