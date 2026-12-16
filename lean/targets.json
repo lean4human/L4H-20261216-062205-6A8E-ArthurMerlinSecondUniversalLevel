@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "d47dfa36a183b2dcb753d2d2e56416dced4d7f6c198d65685cf7d3b3c0d8818f",
-      "source": {
-        "revision": "0d94fa909d1dc29f240ff326cc8920ee9dbd7a59",
-        "path": "README.md",
-        "sha256": "c2f554316cf734fee107da854cef6d5addbaa14116d2d8f5d735839eab956380",
-        "authors": [
-          "Ronen Shaltiel",
-          "Christopher Umans"
-        ],
-        "locator": "Open Problem Garden, node 454, Discussion, universal containment",
-        "prior_credit": "The discussion of the Shaltiel and Umans question on Open Problem Garden records this classical inclusion as known."
-      },
       "reading": {
         "en": {
           "statement": "Every $L\\in\\mathrm{AM}$ belongs to $\\Pi_2^P$. There are a deterministic polynomial time predicate $V$ and a polynomial length $m$ such that $$x\\in L\\iff\\forall u\\in\\{0,1\\}^{m(|x|)}\\ \\exists v\\in\\{0,1\\}^{m(|x|)}\\ V(x,u,v)=1.$$",
@@ -36,7 +23,44 @@
           "title": "阿瑟梅林语言包含于第二全称层",
           "value": "先全称后存在的模拟为交换量词顺序后的主问提供了参照。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Empty words and exact probability thresholds are included.",
+        "correspondence": {
+          "conclusion": "Every language accepted by the given protocol has a universal-first simulation.",
+          "correspondence": "The three input strings are separated by two distinct-from-bit delimiters. A fixed finite stack machine runs in polynomial time in the encoded input length and outputs one Boolean. A common bound of the form (n+2)^d absorbs both string lengths by padding and ignoring surplus bits. This preserves the probabilities and both quantifier orders. The two inequalities count good random strings, with each counted once regardless of how many witnesses work.",
+          "definitions": "The predicate universalLevel quantifies universally over the first message and existentially over the second. Both words have the same polynomial length after padding.",
+          "hypotheses": "No hardness assumption is imposed.",
+          "reviewer": "site-review-pH848GJe7ffAtXkD_tkH3L9SoclDqHTuOwohgbKAMd0",
+          "scope": "The existential witness may depend on the universally chosen word.",
+          "source_statement": "Every $L\\in\\mathrm{AM}$ belongs to $\\Pi_2^P$. There are a deterministic polynomial time predicate $V$ and a polynomial length $m$ such that $$x\\in L\\iff\\forall u\\in\\{0,1\\}^{m(|x|)}\\ \\exists v\\in\\{0,1\\}^{m(|x|)}\\ V(x,u,v)=1.$$"
+        },
+        "dependencies": "Finite Boolean words, uniform polynomial time via Mathlib stack machines and counting on finite function types.",
+        "domains": "All languages of the same public coin protocol class.",
+        "evidence": {
+          "audit_sha256": "1b97a987e4c5fcc529f04964a155498ab923fa080c2085fac06a0d2e7f144f0b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "06aa2d8460c5cd1275eabef2f5074a3d127d781711a74fdd4552dca3e1bab05a"
+        },
+        "nonvacuity": "An always accepting verifier also satisfies the universal-first predicate.",
+        "preparer": "site-publication-0d94fa909d1dc29f240ff326cc8920ee9dbd7a59",
+        "reviewer": "site-review-pH848GJe7ffAtXkD_tkH3L9SoclDqHTuOwohgbKAMd0",
+        "source_sha256": "c2f554316cf734fee107da854cef6d5addbaa14116d2d8f5d735839eab956380",
+        "target_digest": "d47dfa36a183b2dcb753d2d2e56416dced4d7f6c198d65685cf7d3b3c0d8818f"
+      },
+      "source": {
+        "authors": [
+          "Ronen Shaltiel",
+          "Christopher Umans"
+        ],
+        "locator": "Open Problem Garden, node 454, Discussion, universal containment",
+        "path": "README.md",
+        "prior_credit": "The discussion of the Shaltiel and Umans question on Open Problem Garden records this classical inclusion as known.",
+        "revision": "0d94fa909d1dc29f240ff326cc8920ee9dbd7a59",
+        "sha256": "c2f554316cf734fee107da854cef6d5addbaa14116d2d8f5d735839eab956380"
+      },
+      "state": "ready",
+      "target_digest": "d47dfa36a183b2dcb753d2d2e56416dced4d7f6c198d65685cf7d3b3c0d8818f"
     }
   }
 }
